@@ -1,0 +1,59 @@
+name: Update scripts from terrageospatial.in
+on:
+  schedule:
+    - cron: "17 3 * * *"
+  workflow_dispatch:
+  push:
+    paths: [".github/workflows/update.yml"]
+permissions:
+  contents: write
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - name: Fetch the published scripts and write the README
+        shell: python
+        run: |
+          import io, json, pathlib, urllib.request, zipfile
+          SITE = "https://terrageospatial.in/"
+          def get(path):
+              req = urllib.request.Request(SITE + path, headers={"User-Agent": "terra-scripts-update"})
+              return urllib.request.urlopen(req, timeout=60).read()
+          pack = zipfile.ZipFile(io.BytesIO(get("blog/scripts/terra-geospatial-scripts.zip")))
+          files = {pathlib.PurePosixPath(n).name: pack.read(n) for n in pack.namelist() if n.endswith((".py", ".txt"))}
+          assert len(files) > 5, "too few files, nothing changed"
+          out = pathlib.Path("scripts"); out.mkdir(exist_ok=True)
+          for old in out.glob("*.py"):
+              if old.name not in files: old.unlink()
+          for name, data in files.items(): (out / name).write_bytes(data)
+          arts = [a for a in json.loads(get("blog/articles.json"))["articles"] if a["published"]]
+          arts.sort(key=lambda a: a["published_at"], reverse=True)
+          rows = "\n".join(f"| [{a['title']}]({SITE}{a['page']}) | {a['topic']} | [{pathlib.PurePosixPath(a['script']).stem}.py](scripts/{pathlib.PurePosixPath(a['script']).stem}.py) |" for a in arts)
+          licence = "The code is under the licence in the LICENSE file. " if pathlib.Path("LICENSE").exists() else ""
+          pathlib.Path("README.md").write_text(f"""# Terra Geospatial research scripts
+
+          Python scripts behind the articles and maps of [Terra Geospatial]({SITE}). They read open satellite, climate and energy data, work out the figures and draw maps.
+
+          Start with [scripts/README.txt](scripts/README.txt). It lists the libraries, explains each script and says what has been tested.
+
+          ## Articles and their scripts
+
+          | Article | Topic | Script |
+          |---|---|---|
+          {rows}
+
+          ## Use and credit
+
+          {licence}Each script names its data source. Please credit those sources, and follow their terms, when you publish.
+
+          Questions or a study for your own region: [terrageospatial.in/contact]({SITE}contact/)
+
+          This page is updated automatically from the website.
+          """, encoding="utf8")
+      - name: Save what changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A README.md scripts
+          git diff --cached --quiet || (git commit -m "Update scripts and article list" && git push)
