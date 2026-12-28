@@ -61,6 +61,9 @@ coal_mine.py
 weather_model.py
     The ozone hole, sunlight and wind.
     Needs: numpy, rasterio, matplotlib
+winter_storms.py
+    Where two storms brought rain to the same ground.
+    Needs: numpy, opencv, matplotlib
 terra_map.py
     Shared map drawing. Keep it in the same folder as the others.
     Needs: numpy, matplotlib
@@ -70,7 +73,7 @@ terra_geo.py
 
 What has been tested
 --------------------
-Run from start to finish with real data before publishing: energy_and_co2.py, power_plants.py, ocean_depth.py, terra_map.py.
+Run from start to finish with real data before publishing: energy_and_co2.py, power_plants.py, ocean_depth.py, winter_storms.py, terra_map.py.
 The others are cleaned versions of the code used for the reels. Their calculations were
 tested with made-up data and their download addresses were checked, but they have not yet
 been run from start to finish in this form. If something fails, please tell us.

@@ -8,6 +8,10 @@ Start with [scripts/README.txt](scripts/README.txt). It lists the libraries, exp
 
 | Article | Topic | Script |
 |---|---|---|
+| [Two storms, four days apart](https://terrageospatial.in/blog/two-winter-storms/) | Water | [winter_storms.py](scripts/winter_storms.py) |
+| [Countries that run on renewables](https://terrageospatial.in/blog/countries-on-renewables/) | Energy | [energy_and_co2.py](scripts/energy_and_co2.py) |
+| [Drawing on the sea](https://terrageospatial.in/blog/dubai-coast/) | Cities | [then_and_now.py](scripts/then_and_now.py) |
+| [Which countries are leaving coal behind?](https://terrageospatial.in/blog/leaving-coal/) | Energy | [energy_and_co2.py](scripts/energy_and_co2.py) |
 | [The water tower of Asia](https://terrageospatial.in/blog/everest-khumbu/) | Ice | [satellite_relief.py](scripts/satellite_relief.py) |
 | [Every stripe is a year](https://terrageospatial.in/blog/climate-stripes/) | Climate | [era5_climate.py](scripts/era5_climate.py) |
 | [When the sea gets too hot for coral](https://terrageospatial.in/blog/coral-heat-stress/) | Water | [sea_temperature.py](scripts/sea_temperature.py) |
