@@ -8,6 +8,7 @@ Start with [scripts/README.txt](scripts/README.txt). It lists the libraries, exp
 
 | Article | Topic | Script |
 |---|---|---|
+| [Sixty years of warming](https://terrageospatial.in/blog/sixty-years-of-warming/) | Climate | [era5_climate.py](scripts/era5_climate.py) |
 | [Two storms, four days apart](https://terrageospatial.in/blog/two-winter-storms/) | Water | [winter_storms.py](scripts/winter_storms.py) |
 | [Countries that run on renewables](https://terrageospatial.in/blog/countries-on-renewables/) | Energy | [energy_and_co2.py](scripts/energy_and_co2.py) |
 | [Drawing on the sea](https://terrageospatial.in/blog/dubai-coast/) | Cities | [then_and_now.py](scripts/then_and_now.py) |
