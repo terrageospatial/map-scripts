@@ -8,6 +8,9 @@ Start with [scripts/README.txt](scripts/README.txt). It lists the libraries, exp
 
 | Article | Topic | Script |
 |---|---|---|
+| [The other gas that heats the planet](https://terrageospatial.in/blog/methane-emissions/) | Carbon | [energy_and_co2.py](scripts/energy_and_co2.py) |
+| [If the sea reached Mumbai](https://terrageospatial.in/blog/mumbai-sea-level/) | Sea level | [low_land.py](scripts/low_land.py) |
+| [174 years of burning fossil fuels](https://terrageospatial.in/blog/co2-since-1850/) | Carbon | [energy_and_co2.py](scripts/energy_and_co2.py) |
 | [Sixty years of warming](https://terrageospatial.in/blog/sixty-years-of-warming/) | Climate | [era5_climate.py](scripts/era5_climate.py) |
 | [Two storms, four days apart](https://terrageospatial.in/blog/two-winter-storms/) | Water | [winter_storms.py](scripts/winter_storms.py) |
 | [Countries that run on renewables](https://terrageospatial.in/blog/countries-on-renewables/) | Energy | [energy_and_co2.py](scripts/energy_and_co2.py) |
