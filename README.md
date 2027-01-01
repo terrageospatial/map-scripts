@@ -8,6 +8,7 @@ Start with [scripts/README.txt](scripts/README.txt). It lists the libraries, exp
 
 | Article | Topic | Script |
 |---|---|---|
+| [How China made its air cleaner](https://terrageospatial.in/blog/china-cleaner-air/) | Air | [air_quality.py](scripts/air_quality.py) |
 | [The wind never stops working](https://terrageospatial.in/blog/wind-never-stops/) | Energy | [weather_model.py](scripts/weather_model.py) |
 | [The other gas that heats the planet](https://terrageospatial.in/blog/methane-emissions/) | Carbon | [energy_and_co2.py](scripts/energy_and_co2.py) |
 | [If the sea reached Mumbai](https://terrageospatial.in/blog/mumbai-sea-level/) | Sea level | [low_land.py](scripts/low_land.py) |
